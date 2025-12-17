@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f0f8ff; }
+        .box { background: white; padding: 30px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { background: #27ae60; color: white; padding: 15px; width: 100%; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; margin-top: 10px; }
+        .result { background: #e8f6f3; padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .bmi { font-size: 40px; font-weight: bold; text-align: center; color: #27ae60; }
+        .note { background: #fff3cd; padding: 15px; border-radius: 8px; margin: 15px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>BMI Calculator</h2>
+        <p style="text-align: center; color: #666;">Enter your measurements</p>
+        
+        <input type="number" id="weight" placeholder="Weight in kg (e.g., 65)" min="20" max="200">
+        <input type="number" id="height" placeholder="Height in cm (e.g., 170)" min="100" max="250">
+        
+        <button onclick="calculate()">Calculate BMI</button>
+        
+        <div class="note">
+            <strong>Service Fee: ₹10</strong><br>
+            Scan PhonePe QR to pay
+        </div>
+        
+        <div id="result" class="result">
+            <div class="bmi" id="bmiValue">--</div>
+            <div style="text-align: center; font-size: 20px; margin: 10px 0;" id="category">--</div>
+            <p style="text-align: center;">Scan PhonePe QR to pay ₹10</p>
+            <button onclick="reset()" style="background: #7f8c8d;">Calculate Again</button>
+        </div>
+        
+        <p style="text-align: center; margin-top: 20px; color: #888; font-size: 14px;">
+            For health information only. Consult a doctor.
+        </p>
+    </div>
+    
+    <script>
+        function calculate() {
+            var w = document.getElementById("weight").value;
+            var h = document.getElementById("height").value;
+            
+            if(!w || !h) {
+                alert("Please enter both weight and height");
+                return;
+            }
+            
+            var bmi = (w / ((h/100) * (h/100))).toFixed(1);
+            var category = "";
+            
+            if(bmi < 18.5) category = "Underweight";
+            else if(bmi < 25) category = "Healthy Weight";
+            else if(bmi < 30) category = "Overweight";
+            else category = "Obese";
+            
+            document.getElementById("bmiValue").innerHTML = bmi;
+            document.getElementById("category").innerHTML = category;
+            document.getElementById("result").style.display = "block";
+        }
+        
+        function reset() {
+            document.getElementById("weight").value = "";
+            document.getElementById("height").value = "";
+            document.getElementById("result").style.display = "none";
+        }
+    </script>
+</body>
+</html>
